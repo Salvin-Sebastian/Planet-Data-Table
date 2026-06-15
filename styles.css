@@ -1,0 +1,194 @@
+:root {
+    --bg-color: #0b0d17;
+    --text-main: #ffffff;
+    --text-muted: #8b92b2;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-hover: rgba(255, 255, 255, 0.08);
+    --accent: #5e6ad2;
+    
+    --color-terrestrial: rgba(226, 123, 88, 0.2);
+    --color-terrestrial-text: #e27b58;
+    --color-gas: rgba(211, 156, 126, 0.2);
+    --color-gas-text: #d39c7e;
+    --color-ice: rgba(141, 205, 216, 0.2);
+    --color-ice-text: #8dcdd8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(94, 106, 210, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(226, 123, 88, 0.08) 0%, transparent 50%);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+header h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(to right, #fff, #8b92b2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.table-wrapper {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 1rem;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th {
+    padding: 1.5rem 1rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-bottom: 1px solid var(--glass-border);
+    white-space: nowrap;
+}
+
+td {
+    padding: 1.25rem 1rem;
+    color: var(--text-main);
+    font-size: 1rem;
+    font-weight: 400;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    transition: all 0.3s ease;
+}
+
+tbody tr {
+    transition: all 0.3s ease;
+}
+
+tbody tr:hover {
+    background: var(--glass-hover);
+    transform: scale(1.01);
+    border-radius: 12px;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.planet-cell {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.planet-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    position: relative;
+    box-shadow: inset -4px -4px 8px rgba(0,0,0,0.4), 0 0 10px rgba(255,255,255,0.1);
+}
+
+.planet-icon.ringed::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 160%;
+    height: 6px;
+    background: rgba(234, 214, 184, 0.6);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(20deg);
+    box-shadow: 0 0 4px rgba(0,0,0,0.5);
+}
+
+.badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.badge.terrestrial {
+    background: var(--color-terrestrial);
+    color: var(--color-terrestrial-text);
+    border: 1px solid rgba(226, 123, 88, 0.3);
+}
+
+.badge.gas-giant {
+    background: var(--color-gas);
+    color: var(--color-gas-text);
+    border: 1px solid rgba(211, 156, 126, 0.3);
+}
+
+.badge.ice-giant {
+    background: var(--color-ice);
+    color: var(--color-ice-text);
+    border: 1px solid rgba(141, 205, 216, 0.3);
+}
+
+/* Hover effects for numerical data */
+td:not(:first-child):not(:nth-child(2)) {
+    font-variant-numeric: tabular-nums;
+}
+
+tbody tr:hover td {
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.5rem;
+    }
+    
+    th, td {
+        padding: 1rem 0.75rem;
+    }
+    
+    .planet-cell {
+        font-size: 1rem;
+    }
+}
